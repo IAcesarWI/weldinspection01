@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspección de Soldadura</title>
+
+ <script>
+           // Código JavaScript aquí
+           document.getElementById('submitBtn').addEventListener('click', async function() {
+    const imageUrl = document.getElementById('imageUrl').value;
+    const apiKey = "iV0N5Vql0OgnejZNhONl";
+    const endpoint = 'https://serverless.roboflow.com/infer/workflows/cesarai/welding-inspection-v01';
+
+    const data = {
+        "api_key": apiKey,
+        "inputs": {
+            "image": {"type": "url", "value": imageUrl}
+        }
+    };
+
+    try {
+        const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error en la llamada a la API: ${response.status}`);
+        }
+
+        const result = await response.json();
+        document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+    } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('result').textContent = 'Error: ' + error.message;
+    }
+});
+       </script>
+
+</head>
+
+
+<body>
+    <h1>Inspección de Soldadura con IA</h1>
+    <input type="text" id="imageUrl" placeholder="Ingresa la URL de la imagen" />
+    <button id="submitBtn">Enviar</button>
+    <pre id="result"></pre>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
